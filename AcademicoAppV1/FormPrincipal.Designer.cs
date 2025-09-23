@@ -61,25 +61,25 @@
             // cursosToolStripMenuItem
             // 
             cursosToolStripMenuItem.Name = "cursosToolStripMenuItem";
-            cursosToolStripMenuItem.Size = new Size(180, 22);
+            cursosToolStripMenuItem.Size = new Size(134, 22);
             cursosToolStripMenuItem.Text = "Cursos";
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(177, 6);
+            toolStripMenuItem1.Size = new Size(131, 6);
             // 
             // alunosToolStripMenuItem
             // 
             alunosToolStripMenuItem.Name = "alunosToolStripMenuItem";
-            alunosToolStripMenuItem.Size = new Size(180, 22);
+            alunosToolStripMenuItem.Size = new Size(134, 22);
             alunosToolStripMenuItem.Text = "Alunos";
             alunosToolStripMenuItem.Click += alunosToolStripMenuItem_Click;
             // 
             // professoresToolStripMenuItem
             // 
             professoresToolStripMenuItem.Name = "professoresToolStripMenuItem";
-            professoresToolStripMenuItem.Size = new Size(180, 22);
+            professoresToolStripMenuItem.Size = new Size(134, 22);
             professoresToolStripMenuItem.Text = "Professores";
             // 
             // relatóriosToolStripMenuItem
@@ -92,13 +92,13 @@
             // alunosToolStripMenuItem1
             // 
             alunosToolStripMenuItem1.Name = "alunosToolStripMenuItem1";
-            alunosToolStripMenuItem1.Size = new Size(180, 22);
+            alunosToolStripMenuItem1.Size = new Size(124, 22);
             alunosToolStripMenuItem1.Text = "Alunos";
             // 
             // matrículaToolStripMenuItem
             // 
             matrículaToolStripMenuItem.Name = "matrículaToolStripMenuItem";
-            matrículaToolStripMenuItem.Size = new Size(180, 22);
+            matrículaToolStripMenuItem.Size = new Size(124, 22);
             matrículaToolStripMenuItem.Text = "Matrícula";
             // 
             // ajudaToolStripMenuItem
@@ -121,6 +121,7 @@
             Name = "FormPrincipal";
             Text = "IFSP - Sistema de Gerenciamento Acadêmico";
             WindowState = FormWindowState.Maximized;
+            FormClosing += FormPrincipal_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);

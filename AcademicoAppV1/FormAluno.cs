@@ -94,7 +94,7 @@ namespace AcademicoAppV1
             }
             if (!string.IsNullOrEmpty(error))
             {
-                MessageBox.Show("Matrícula deve ser informada!", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(error, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             else
@@ -107,7 +107,7 @@ namespace AcademicoAppV1
             Cursor.Current = Cursors.WaitCursor;
             listViewConsulta.Columns.Clear();
             listViewConsulta.Items.Clear();
-            listViewConsulta.Columns.Add("Matricula");
+            listViewConsulta.Columns.Add("Matrícula");
             listViewConsulta.Columns.Add("Data Nasc.");
             listViewConsulta.Columns.Add("Nome");
             listViewConsulta.Columns.Add("Endereço");
@@ -116,14 +116,56 @@ namespace AcademicoAppV1
             listViewConsulta.Columns.Add("Estado");
             listViewConsulta.Columns.Add("Senha");
             var fileLines = File.ReadAllLines(alunosFileName);
-            listViewConsulta.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
-
             foreach (var line in fileLines)
             {
                 var campos = line.Split(";");
                 listViewConsulta.Items.Add(new ListViewItem(campos));
             }
+            listViewConsulta.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
             Cursor.Current = Cursors.Default;
+        }
+
+        private void Editar()
+        {
+            if (listViewConsulta.SelectedIndices.Count > 0)
+            {
+                indexSelecionado = listViewConsulta.SelectedItems[0].Index;
+                var item = listViewConsulta.SelectedItems[0];
+                txtMatricula.Text = item.SubItems[0].Text;
+                txtDataNascimento.Text = item.SubItems[1].Text;
+                txtNome.Text = item.SubItems[2].Text;
+                txtEndereco.Text = item.SubItems[3].Text;
+                txtBairro.Text = item.SubItems[4].Text;
+                txtCidade.Text = item.SubItems[5].Text;
+                cboEstado.Text = item.SubItems[6].Text;
+                txtSenha.Text = item.SubItems[7].Text;
+                tabControlCadastro.SelectedIndex = 0;
+                txtMatricula.Focus();
+            }
+            else
+            {
+                MessageBox.Show("Selecione algum registro!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void Deletar()
+        {
+            if (listViewConsulta.SelectedItems.Count > 0)
+            {
+                if (MessageBox.Show("Deseja realmente deletar?", "Pergunta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    indexSelecionado = listViewConsulta.SelectedItems[0].Index;
+                    var fileLines = File.ReadAllLines(alunosFileName).ToList();
+                    fileLines.RemoveAt(indexSelecionado);
+                    File.WriteAllLines(alunosFileName, fileLines);
+
+                }
+            }
+            else
+            {
+                MessageBox.Show("Seleciona algum registro!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
         }
         #endregion
 
@@ -147,11 +189,31 @@ namespace AcademicoAppV1
         }
         private void btnSalvar_Click(object sender, EventArgs e)
         {
-            if(ValidaFormulario())
+            if (ValidaFormulario())
             {
                 Salvar();
                 tabControlCadastro.SelectedIndex = 1;
             }
+        }
+        private void tabPageConsulta_Enter(object sender, EventArgs e)
+        {
+            CarregaListView();
+        }
+
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Editar();
+        }
+
+        private void listViewConsulta_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            Editar();
+        }
+
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            Deletar();
+            CarregaListView();
         }
         #endregion
     }

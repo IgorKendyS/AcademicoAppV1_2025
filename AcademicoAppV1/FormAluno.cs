@@ -102,6 +102,29 @@ namespace AcademicoAppV1
                 return true;
             }
         }
+        private void CarregaListView()
+        {
+            Cursor.Current = Cursors.WaitCursor;
+            listViewConsulta.Columns.Clear();
+            listViewConsulta.Items.Clear();
+            listViewConsulta.Columns.Add("Matricula");
+            listViewConsulta.Columns.Add("Data Nasc.");
+            listViewConsulta.Columns.Add("Nome");
+            listViewConsulta.Columns.Add("Endereço");
+            listViewConsulta.Columns.Add("Bairro");
+            listViewConsulta.Columns.Add("Cidade");
+            listViewConsulta.Columns.Add("Estado");
+            listViewConsulta.Columns.Add("Senha");
+            var fileLines = File.ReadAllLines(alunosFileName);
+            listViewConsulta.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+
+            foreach (var line in fileLines)
+            {
+                var campos = line.Split(";");
+                listViewConsulta.Items.Add(new ListViewItem(campos));
+            }
+            Cursor.Current = Cursors.Default;
+        }
         #endregion
 
         #region Eventos

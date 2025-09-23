@@ -46,8 +46,8 @@
             btnNovo = new ReaLTaiizor.Controls.MaterialButton();
             btnEditar = new ReaLTaiizor.Controls.MaterialButton();
             btnExcluir = new ReaLTaiizor.Controls.MaterialButton();
-            materialListView1 = new ReaLTaiizor.Controls.MaterialListView();
             imageList1 = new ImageList(components);
+            listViewConsulta = new ListView();
             tabControlCadastro.SuspendLayout();
             tabPageCadastro.SuspendLayout();
             tabPageConsulta.SuspendLayout();
@@ -385,10 +385,10 @@
             // 
             // tabPageConsulta
             // 
+            tabPageConsulta.Controls.Add(listViewConsulta);
             tabPageConsulta.Controls.Add(btnNovo);
             tabPageConsulta.Controls.Add(btnEditar);
             tabPageConsulta.Controls.Add(btnExcluir);
-            tabPageConsulta.Controls.Add(materialListView1);
             tabPageConsulta.ImageKey = "search.png";
             tabPageConsulta.Location = new Point(4, 31);
             tabPageConsulta.Name = "tabPageConsulta";
@@ -459,25 +459,6 @@
             btnExcluir.UseAccentColor = false;
             btnExcluir.UseVisualStyleBackColor = true;
             // 
-            // materialListView1
-            // 
-            materialListView1.AutoSizeTable = false;
-            materialListView1.BackColor = Color.FromArgb(255, 255, 255);
-            materialListView1.BorderStyle = BorderStyle.None;
-            materialListView1.Depth = 0;
-            materialListView1.Dock = DockStyle.Top;
-            materialListView1.FullRowSelect = true;
-            materialListView1.Location = new Point(3, 3);
-            materialListView1.MinimumSize = new Size(200, 100);
-            materialListView1.MouseLocation = new Point(-1, -1);
-            materialListView1.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
-            materialListView1.Name = "materialListView1";
-            materialListView1.OwnerDraw = true;
-            materialListView1.Size = new Size(780, 335);
-            materialListView1.TabIndex = 0;
-            materialListView1.UseCompatibleStateImageBehavior = false;
-            materialListView1.View = View.Details;
-            // 
             // imageList1
             // 
             imageList1.ColorDepth = ColorDepth.Depth32Bit;
@@ -485,6 +466,15 @@
             imageList1.TransparentColor = Color.Transparent;
             imageList1.Images.SetKeyName(0, "form.png");
             imageList1.Images.SetKeyName(1, "search.png");
+            // 
+            // listViewConsulta
+            // 
+            listViewConsulta.Dock = DockStyle.Top;
+            listViewConsulta.Location = new Point(3, 3);
+            listViewConsulta.Name = "listViewConsulta";
+            listViewConsulta.Size = new Size(780, 335);
+            listViewConsulta.TabIndex = 4;
+            listViewConsulta.UseCompatibleStateImageBehavior = false;
             // 
             // FormAluno
             // 
@@ -524,6 +514,6 @@
         private ReaLTaiizor.Controls.MaterialButton btnNovo;
         private ReaLTaiizor.Controls.MaterialButton btnEditar;
         private ReaLTaiizor.Controls.MaterialButton btnExcluir;
-        private ReaLTaiizor.Controls.MaterialListView materialListView1;
+        private ListView listViewConsulta;
     }
 }
